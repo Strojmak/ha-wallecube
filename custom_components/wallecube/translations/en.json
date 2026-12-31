@@ -103,6 +103,15 @@
       "adapter_current": {
         "name": "Adapter current setting"
       },
+      "power_fail_voltage": {
+        "name": "Power-off judgment voltage"
+      },
+      "charge_stop_voltage": {
+        "name": "Charge stop input voltage"
+      },
+      "charge_current_limit": {
+        "name": "Charging input current limit"
+      },
       "last_report": {
         "name": "Last report"
       },

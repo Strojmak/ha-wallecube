@@ -103,6 +103,15 @@
       "adapter_current": {
         "name": "Налаштування струму адаптера"
       },
+      "power_fail_voltage": {
+        "name": "Поріг відключення живлення"
+      },
+      "charge_stop_voltage": {
+        "name": "Напруга входу для зупинки заряду"
+      },
+      "charge_current_limit": {
+        "name": "Ліміт струму входу під час заряду"
+      },
       "last_report": {
         "name": "Останній звіт"
       },

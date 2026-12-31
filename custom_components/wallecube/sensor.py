@@ -220,6 +220,28 @@ SENSORS: tuple[WalleCubeSensorDescription, ...] = (
         entity_category=DIAG, entity_registry_enabled_default=False,
         device_fn=lambda dev: _milli(dev, "adapterCurrent"),
     ),
+    # Thresholds the unit derives from the adapter settings (not shown in the app).
+    WalleCubeSensorDescription(
+        key="power_fail_voltage", translation_key="power_fail_voltage",
+        device_class=SensorDeviceClass.VOLTAGE, native_unit_of_measurement=V,
+        suggested_display_precision=2,
+        entity_category=DIAG, entity_registry_enabled_default=False,
+        device_fn=lambda dev: _milli(dev, "pwrokDectLim"),
+    ),
+    WalleCubeSensorDescription(
+        key="charge_stop_voltage", translation_key="charge_stop_voltage",
+        device_class=SensorDeviceClass.VOLTAGE, native_unit_of_measurement=V,
+        suggested_display_precision=2,
+        entity_category=DIAG, entity_registry_enabled_default=False,
+        device_fn=lambda dev: _milli(dev, "stopChargeLim"),
+    ),
+    WalleCubeSensorDescription(
+        key="charge_current_limit", translation_key="charge_current_limit",
+        device_class=SensorDeviceClass.CURRENT, native_unit_of_measurement=A,
+        suggested_display_precision=2,
+        entity_category=DIAG, entity_registry_enabled_default=False,
+        device_fn=lambda dev: _milli(dev, "enChargeLimit"),
+    ),
 )
 
 

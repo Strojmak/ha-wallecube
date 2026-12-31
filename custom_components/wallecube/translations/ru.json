@@ -103,6 +103,15 @@
       "adapter_current": {
         "name": "Настройка тока адаптера"
       },
+      "power_fail_voltage": {
+        "name": "Порог отключения питания"
+      },
+      "charge_stop_voltage": {
+        "name": "Напряжение входа для остановки заряда"
+      },
+      "charge_current_limit": {
+        "name": "Лимит тока входа при заряде"
+      },
       "last_report": {
         "name": "Последний отчёт"
       },

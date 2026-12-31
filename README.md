@@ -24,6 +24,7 @@ Every UPS in your WalleCube account becomes a device in Home Assistant. Units ad
 | Online | Diagnostic: the cloud sees the unit and its data is fresh |
 | Battery health, cycles, cell voltage spread, last report | Diagnostic |
 | Cell 1–4 voltage, adapter voltage / current settings | Diagnostic, disabled by default |
+| Power-off judgment voltage, charge stop input voltage, charging input current limit | Diagnostic, disabled by default (see below) |
 
 The cloud is polled once a minute. One request covers all units; an account whose list spans several pages needs one request per page. A unit whose last report is older than 10 minutes is shown as unavailable.
 
@@ -73,6 +74,18 @@ When the cloud stops accepting the token, Home Assistant shows a **Reconfigure /
 - The cloud updates roughly every 30 seconds; Home Assistant shows values up to about a minute old.
 - *Time left* comes from the UPS firmware and is usually longer than the real runtime.
 - *Battery* (%) from the cloud is real. The USB HID / NUT driver of the same UPS reports a fixed 100 %.
+
+## Adapter thresholds
+
+Besides the adapter voltage and current you enter in the app, the cloud reports three thresholds the unit works out from them. They are read-only here; change the adapter settings in the WalleCube app (then press the reset hole).
+
+| Sensor | Cloud field | Meaning |
+|---|---|---|
+| Power-off judgment voltage | `pwrokDectLim` | Input below this counts as a power failure and the battery takes over (documented by WalleCube; calculated automatically). |
+| Charge stop input voltage | `stopChargeLim` | Not documented. It sits a little above the power-off threshold; most likely charging pauses when the adapter sags below it under load. |
+| Charging input current limit | `enChargeLimit` | Not documented. 70 % of the adapter current on every unit seen so far; a unit recharging after an outage drew just this much from its adapter. |
+
+The meanings of the two undocumented fields are inferred from their names and from observed behaviour.
 
 ## Removing a unit
 
